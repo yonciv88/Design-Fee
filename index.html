@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공공공사 설계비 · 설계보상비 계산기</title>
+<style>
+:root{--ink:#162a3a;--muted:#667786;--line:#dce4e9;--paper:#f4f7f8;--white:#fff;--teal:#087e82;--teal2:#e6f4f3;--navy:#17344b;--gold:#c38a35;--red:#a33a36;--shadow:0 12px 35px #1634480d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}button,input,select{font:inherit}header{background:var(--navy);color:white;padding:28px max(22px,calc((100vw - 1160px)/2)) 25px}header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#9fcbca;font-weight:700}h1{font-size:clamp(22px,3vw,32px);line-height:1.25;margin:8px 0 7px;letter-spacing:-.04em}header p{margin:0;color:#d2e0e5;max-width:780px;font-size:14px}.wrap{max-width:1160px;margin:26px auto 60px;padding:0 20px}.notice{background:#fff8ec;border:1px solid #eeddbb;border-radius:12px;padding:13px 16px;margin-bottom:18px;color:#654e2d;font-size:13px}.grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(360px,.94fr);gap:18px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}.panel h2{font-size:17px;letter-spacing:-.02em;margin:0 0 17px;display:flex;gap:10px;align-items:center}.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--teal2);color:var(--teal);font-size:12px;font-weight:800}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field.full{grid-column:1/-1}label,.label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.score-row input{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink);min-width:0;outline:none}.field input:focus,.field select:focus,.score-row input:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087e8215}.suffix{position:relative}.suffix input{width:100%;padding-right:46px}.suffix span{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:#86939d;font-size:12px}.hint{font-size:11px;color:#8996a0;margin-top:-2px}.separator{height:1px;background:var(--line);margin:19px 0}.score-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px}.score-head .label{font-size:13px;color:var(--ink)}.score-table{display:flex;flex-direction:column;gap:7px}.score-row{display:grid;grid-template-columns:1.25fr .85fr .72fr 34px;gap:7px;align-items:center}.score-row input{padding:8px 9px;width:100%;font-size:13px}.score-row .check{display:flex;align-items:center;justify-content:center;height:37px;border:1px solid var(--line);border-radius:9px}.score-row .check input{width:16px;height:16px;accent-color:var(--teal)}.remove{border:0;background:#f4f6f7;border-radius:8px;color:#75838e;height:34px;cursor:pointer}.remove:hover{background:#fae9e8;color:var(--red)}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}.btn:hover{border-color:var(--teal);color:var(--teal)}.row-actions{display:flex;justify-content:space-between;align-items:center;margin-top:11px}.inline-check{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}.inline-check input{accent-color:var(--teal)}.results{position:sticky;top:16px}.result-top{background:var(--navy);color:white;margin:-22px -22px 18px;padding:20px 22px;border-radius:16px 16px 0 0}.result-top .small{color:#abc4cd;font-size:12px}.big{font-size:30px;font-weight:800;letter-spacing:-.04em;margin-top:4px}.big span{font-size:14px;font-weight:600;letter-spacing:0;color:#c7d9de}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f7f9fa;border-radius:11px;padding:13px}.metric .k{font-size:11px;color:var(--muted)}.metric .v{font-size:17px;font-weight:800;margin-top:4px;letter-spacing:-.02em}.subhead{font-size:13px;font-weight:800;margin:19px 0 9px}.calc-table{width:100%;border-collapse:collapse;font-size:12px}.calc-table th{color:#71808b;text-align:left;font-size:11px;padding:8px 5px;border-bottom:1px solid var(--line)}.calc-table td{padding:9px 5px;border-bottom:1px solid #edf0f2;vertical-align:top}.calc-table td:last-child,.calc-table th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.calc-table .muted{color:#85919a}.footnote{color:#74818a;font-size:11px;margin-top:12px}.error{color:var(--red);background:#fff2f0;border-radius:9px;padding:10px 12px;font-size:12px;margin:12px 0}.source{border-top:1px solid var(--line);margin-top:17px;padding-top:14px;font-size:11px;color:#74818a}.badge{display:inline-block;font-size:10px;font-weight:800;padding:3px 7px;border-radius:20px;background:#eef2f4;color:#536470;margin-left:5px}.hidden{display:none!important}.method{font-size:12px;color:#657582}.method ul{padding-left:18px;margin:8px 0}.method li{margin:5px 0}.details summary{cursor:pointer;font-size:13px;font-weight:800}.details{margin-top:18px}.tabs{display:flex;gap:7px;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:#667786;font-size:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--teal2);border-color:#b8dcda;color:var(--teal)}@media(max-width:850px){.grid{grid-template-columns:1fr}.results{position:static}}@media(max-width:500px){.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.result-top{margin:-17px -17px 16px;padding:17px}.score-row{grid-template-columns:1.1fr .8fr .65fr 30px;gap:5px}.score-row input{font-size:12px;padding:8px 6px}.wrap{padding:0 12px}}
+</style>
+<style>.tabs{align-items:center;flex-wrap:wrap}.tab-caption{margin-left:auto;color:var(--muted);font-size:11px}@media(max-width:500px){.tab-caption{width:100%;margin-left:0}}</style>
+<style>.target-entry{background:#eef7f6;border:1px solid #d1e8e5;border-radius:11px;padding:13px}.target-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.target-fields>input,.target-fields .suffix input{width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 11px;color:var(--ink)}.target-row td{background:#eef7f6;font-weight:700}@media(max-width:500px){.target-fields{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<header><div class="eyebrow">Public Works · Fee Estimator</div><h1>설계비 · 설계보상비 계산기</h1><p>공사비와 입찰 유형, 점수를 입력하면 제공된 엔지니어링 기준과 제18장 보상 규정에 따른 추정 금액을 계산합니다.</p></header>
+<main class="wrap">
+<div class="notice"><b>적용 범위</b>　제공된 요율 엑셀과 2026.11.20. 「엔지니어링사업대가의 기준」에 따른 건설부문 엔지니어링 요율을 반영했습니다. 설계비는 요율×공사비 기준액으로, Quick 엑셀의 프로젝트별 협상률·직접경비·실비정액가산 내역은 포함하지 않습니다. 건축사 대가기준, 통신·산업플랜트 요율, 공고별 보상대상 점수기준은 별도 확인이 필요합니다.</div>
+<div class="tabs" role="tablist" aria-label="산정 공간"><button class="tab active" type="button" data-view="design">설계비 산정</button><button class="tab" type="button" data-view="comp">설계보상비 산정</button><span class="tab-caption">두 공간의 입력값과 결과는 서로 독립적으로 유지됩니다.</span></div>
+<div class="grid">
+<section>
+<div id="designInputs" class="tab-content">
+<div class="panel"><h2><span class="step">01</span> 공사 조건</h2><div class="field-grid">
+<div class="field"><label for="cost">설계비 산정 공사비</label><div class="suffix"><input id="cost" type="number" min="0" step="0.01" value="3000"><span>억원</span></div><div class="hint">부가가치세·용지비·보상비 등을 제외한 공사비 기준</div></div>
+<div class="field"><label for="section">엔지니어링 분야</label><select id="section"><option value="road">도로</option><option value="rail">철도</option><option value="port">항만</option><option value="water">상수도</option><option value="river">하천 (기본은 도로 준용)</option><option value="other">기타 (도로 요율 준용)</option></select></div>
+<div class="field"><label for="designType">설계 업무 범위</label><select id="designType"><option value="basic">기본설계</option><option value="detail">실시설계</option><option value="both" selected>기본설계 + 실시설계</option><option value="feasibility">타당성조사 + 기본설계</option><option value="detailOnly">기본설계 없이 실시설계</option></select></div>
+</div></div>
+</div>
+<div id="compInputs" class="tab-content hidden">
+<div class="panel"><h2><span class="step">02</span> 입찰 및 보상 점수</h2><div class="field-grid">
+<div class="field"><label for="budget">보상 산정 기준 공사예산</label><div class="suffix"><input id="budget" type="number" min="0" step="0.01" value="3000"><span>억원</span></div><div class="hint">보상재원(20/1000 또는 10/1000)과 기본설계 요율 한도 계산에 함께 사용</div></div>
+<div class="field"><label for="compSection">보상 한도 공종</label><select id="compSection"><option value="road">도로</option><option value="rail">철도</option><option value="port">항만</option><option value="water">상수도</option><option value="other">기타 (도로 요율 준용)</option></select></div>
+<div class="field full"><label for="bidType">입찰 종류</label><select id="bidType"><option value="alternative">대안입찰</option><option value="turnkey">일괄입찰 (설계심의)</option><option value="tech">기술제안입찰 (제안서)</option><option value="cancel">발주기관 귀책 취소 (적격자 선정 전)</option></select></div>
+</div>
+<div id="stageWrap" class="field" style="margin-top:12px"><label for="selectedScore">1차 지급 산식에 포함할 실시설계적격자/선정자 점수</label><div class="suffix"><input id="selectedScore" type="number" min="0" step="0.01" value="0"><span>점</span></div><div class="hint">Quick 엑셀의 기본 계산은 0점(최종 단계)입니다. 일괄입찰 또는 기본설계 기술제안입찰의 적격자 선정 단계 1차 산식을 검토할 때만 점수를 입력하세요.</div></div>
+<div class="separator"></div><div class="target-entry"><div class="score-head"><span class="label">당사</span><label class="inline-check"><input id="targetEligible" type="checkbox" checked> 보상대상 포함</label></div><div class="target-fields"><input id="targetName" value="당사" aria-label="당사명" placeholder="당사명"><div class="suffix"><input id="targetScore" type="number" min="0" step="0.01" aria-label="당사 점수" placeholder="당사 점수"><span>점</span></div></div></div>
+<div class="separator"></div><div class="score-head"><span class="label">경쟁사 점수</span><button id="addRow" type="button" class="btn">＋ 경쟁사 추가</button></div>
+<div class="score-row" style="color:#87939b;font-size:10px;padding:0 3px 2px"><span>경쟁사명</span><span>평가 점수</span><span style="text-align:center">보상대상 포함</span><span></span></div>
+<div id="scores" class="score-table"></div>
+<div class="row-actions"><span id="eligibilityHint" class="hint">전체 순위에는 모든 점수를, 보상 산식에는 체크된 보상대상 점수만 사용합니다. 낙찰자 등은 체크를 해제하세요.</span><label class="inline-check"><input id="scoreCap" type="checkbox" checked> 법정 한도 적용</label></div>
+</div>
+<details class="panel details"><summary>계산 기준과 적용 시 유의사항</summary><div class="method"><ul>
+<li><b>대안입찰:</b> 보상예산(공사예산의 20/1000)을 설계점수 순위별 7/20·5/20·4/20·2/20·2/20로 나눕니다. 1명인 경우 보상예산의 1/4입니다.</li>
+<li><b>일괄입찰:</b> 공사예산의 20/1000을 보상대상 설계점수 비율로 배분합니다. 실시설계적격자 점수를 추가 분모로 넣을 수 있고, 최고점자 설계보상비가 기본설계비 한도를 넘을 때 비례 배분을 반영합니다.</li>
+<li><b>기술제안입찰:</b> 공사예산의 10/1000을 보상대상 제안서 점수 비율로 배분하고, 토목부문 기본설계 요율의 1/2에 해당하는 1인 한도를 적용합니다.</li>
+<li><b>귀책 취소:</b> 적격자 선정 전 발주기관 귀책으로 취소된 기술제안입찰은 제87조의3제5항에 따라 제87조제3항의 균분 방식을 준용합니다. 기술제안입찰 보상예산인 공사예산의 10/1000을 기준으로 모든 입찰 참여자에게 균분하고, 1인당 그 재원의 1/4을 한도로 계산합니다. 점수비례식은 사용하지 않습니다.</li>
+</ul><p>실제 지급액은 입찰공고의 보상대상 기준, 결정 단계, 공사 종류, 적용 기준일과 발주기관 산정 기본설계비에 따라 달라질 수 있습니다. 이 계산기는 참고용이며 지급 결정액을 대신하지 않습니다.</p></div></details>
+</div>
+</section>
+<aside class="panel results"><div id="designResults"><div class="result-top"><div class="small">설계비 산정 결과 · 부가가치세 별도</div><div id="mainFee" class="big">— <span>억원</span></div></div>
+<div class="result-grid"><div class="metric"><div class="k">적용 기본설계 요율</div><div id="basicRate" class="v">—</div></div><div class="metric"><div class="k">적용 실시설계 요율</div><div id="detailRate" class="v">—</div></div><div class="metric"><div class="k">설계비 적용 요율</div><div id="appliedRate" class="v">—</div></div></div>
+<div class="source"><b>근거 자료</b><br>「엔지니어링사업대가의 기준」 산업통상부고시 제2026-124호 별표 1 · 210809 설계비 산정 엑셀</div></div>
+<div id="compResults" class="hidden"><div class="result-top"><div class="small">당사 예상 설계보상비 · 부가가치세 별도</div><div id="targetComp" class="big">— <span>억원</span></div></div>
+<div class="result-grid"><div class="metric"><div class="k">당사 전체 순위</div><div id="targetRank" class="v">—</div></div><div class="metric"><div class="k">보상순위</div><div id="targetAwardRank" class="v">—</div></div><div class="metric"><div class="k">보상예산 한도</div><div id="pool" class="v">—</div></div><div class="metric"><div id="eligibleScoreLabel" class="k">보상대상 점수 합계</div><div id="eligibleScoreSum" class="v">—</div></div><div class="metric"><div id="capLabel" class="k">기본설계비 한도</div><div id="compCapAmount" class="v">—</div></div><div class="metric"><div class="k">당사 산식</div><div id="targetFormula" class="v" style="font-size:12px">—</div></div></div>
+<div class="subhead">보상대상별 배분 내역</div><table class="calc-table"><thead><tr><th>순위 / 참여자</th><th>점수</th><th>보상액 (억원)</th></tr></thead><tbody id="awardRows"></tbody></table>
+<div id="error" class="error hidden"></div><div id="awardFoot" class="footnote"></div>
+<div class="source"><b>근거 자료</b><br>「정부 입찰·계약 집행기준」 제18장 제84조~제87조의3 · 261215 TK설계보상비 산정 시트</div></div>
+</aside></div>
+</main>
+<script>
+const costs=[10,20,30,50,100,200,300,500,1000,2000,3000,5000];
+const rates={
+ road:{basic:[3.78,3.33,3.10,2.82,2.49,2.20,2.04,1.86,1.64,1.45,1.35,1.23],detail:[6.16,5.47,5.10,4.67,4.15,3.68,3.43,3.15,2.79,2.48,2.31,2.12],basicExp:[159.4915,.1806],detailExp:[216.8792,.1718]},
+ rail:{basic:[2.93,2.69,2.55,2.39,2.19,2.01,1.90,1.78,1.63,1.50,1.42,1.33],detail:[4.10,3.88,3.76,3.62,3.43,3.25,3.15,3.03,2.87,2.72,2.64,2.54],basicExp:[40.9223,.1272],detailExp:[20.2686,.0771]},
+ port:{basic:[4.15,3.64,3.37,3.06,2.68,2.35,2.18,1.98,1.74,1.52,1.41,1.28],detail:[7.65,6.74,6.25,5.69,5.01,4.41,4.09,3.73,3.28,2.89,2.68,2.44],basicExp:[209.2442,.1892],detailExp:[345.8037,.1839]},
+ water:{basic:[3.45,3.07,2.86,2.63,2.34,2.08,1.94,1.78,1.58,1.41,1.32,1.21],detail:[8.27,7.28,6.75,6.15,5.41,4.76,4.42,4.03,3.54,3.12,2.89,2.64],basicExp:[113.8676,.1687],detailExp:[375.1575,.184]},
+ river:{basic:[3.78,3.33,3.10,2.82,2.49,2.20,2.04,1.86,1.64,1.45,1.35,1.23],detail:[5.37,4.71,4.36,3.96,3.47,3.04,2.81,2.55,2.24,1.96,1.82,1.65],basicExp:[159.4915,.1806],detailExp:[275.6049,.19]}
+};
+const $=s=>document.querySelector(s), fmt=(n,d=3)=>Number.isFinite(n)?n.toLocaleString('ko-KR',{minimumFractionDigits:0,maximumFractionDigits:d}):'—';
+function rowHTML(name='',score='',eligible=true){return `<div class="score-row"><input aria-label="경쟁사명" class="participant" value="${name}" placeholder="경쟁사 ${$('#scores').children.length+1}"><input aria-label="점수" class="score" type="number" min="0" step="0.01" value="${score}" placeholder="점수"><label class="check" title="보상 대상"><input class="eligible" type="checkbox" ${eligible?'checked':''}></label><button class="remove" type="button" aria-label="행 삭제">×</button></div>`}
+function bindRows(){document.querySelectorAll('.score-row .remove').forEach(b=>b.onclick=()=>{if($('#scores').children.length>1)b.parentElement.remove();calculateComp()});document.querySelectorAll('#scores input').forEach(i=>i.oninput=calculateComp);syncBidInputs()}
+function addRow(name='',score='',eligible=true){$('#scores').insertAdjacentHTML('beforeend',rowHTML(name,score,eligible));bindRows();calculateComp()}
+function syncBidInputs(){const bid=$('#bidType').value,cancel=bid==='cancel';$('#selectedScore').disabled=bid==='alternative'||cancel;$('#targetScore').disabled=cancel;$('#targetEligible').disabled=cancel;$('#scoreCap').disabled=cancel;document.querySelectorAll('#scores .score').forEach(x=>x.disabled=cancel);document.querySelectorAll('#scores .eligible').forEach(x=>x.disabled=cancel);$('#eligibilityHint').textContent=cancel?'제87조의3제5항 준용: 입찰에 참여한 회사 모두를 균분 대상으로 계산합니다. 점수와 보상대상 체크는 사용하지 않습니다.':'전체 순위에는 모든 점수를, 보상 산식에는 체크된 보상대상 점수만 사용합니다. 낙찰자 등은 체크를 해제하세요.'}
+function rateFor(section,kind,cost){if(section==='other')section='road';const r=rates[section], arr=r[kind];if(cost>5000){const [a,b]=r[kind+'Exp'];return Math.round(a*Math.pow(cost*100000000,-b)*100)/100}let i=costs.findIndex(x=>cost<=x);if(i<0)i=costs.length-1;if(i===0)return arr[0];const lo=costs[i-1],hi=costs[i],low=arr[i-1],high=arr[i];return low+(cost-lo)*(high-low)/(hi-lo)}
+function calculateDesign(){
+ const cost=Number($('#cost').value), sec=$('#section').value, mode=$('#designType').value;
+ const b=rateFor(sec,'basic',cost), d=rateFor(sec,'detail',cost);let applied=0, feeType='기본설계';
+ if(mode==='basic'){applied=b;feeType='기본설계'}else if(mode==='detail'){applied=d;feeType='실시설계'}else if(mode==='both'){applied=d*1.45;feeType='기본+실시설계'}else if(mode==='feasibility'){applied=b*1.35;feeType='타당성+기본'}else{applied=d*1.35;feeType='기본설계 없이 실시'}
+ const fee=cost*applied/100;$('#mainFee').innerHTML=`${fmt(fee,2)} <span>억원</span>`;$('#basicRate').textContent=`${fmt(b,3)}%`;$('#detailRate').textContent=`${fmt(d,3)}%`;
+ $('#appliedRate').textContent=`${fmt(applied,3)}% · ${feeType}`;
+}
+function calculateComp(){
+ const budget=Number($('#budget').value), cost=budget, sec=$('#compSection').value, bid=$('#bidType').value;
+ const b=rateFor(sec,'basic',cost), poolPct=(bid==='tech'||bid==='cancel')?.01:.02, pool=budget*poolPct;
+ $('#pool').textContent=`${fmt(pool,3)}억원 (${poolPct*100}% · ${fmt(budget,2)}억 기준)`;
+ if(bid==='cancel'){$('#capLabel').textContent='1인당 지급 한도';$('#compCapAmount').textContent=`${fmt(pool/4,4)}억원 (재원의 1/4)`}else if(bid==='alternative'){$('#capLabel').textContent='적용 기준';$('#compCapAmount').textContent='순위별 배분'}else if(bid==='tech'){$('#capLabel').textContent='1인당 기본설계비 한도';$('#compCapAmount').textContent=`${fmt(cost*b/200,4)}억원 (${fmt(b,3)}%의 1/2)`}else{$('#capLabel').textContent='1인당 기본설계비 한도';$('#compCapAmount').textContent=`${fmt(cost*b/100,4)}억원 (${fmt(b,3)}%)`}
+ const target={name:$('#targetName').value.trim()||'당사',score:Math.max(0,Number($('#targetScore').value)||0),eligible:$('#targetEligible').checked,isTarget:true};
+ const competitors=[...document.querySelectorAll('#scores .score-row')].map((r,i)=>{const name=r.querySelector('.participant').value.trim(),score=Math.max(0,Number(r.querySelector('.score').value)||0);return {name:name||`경쟁사 ${i+1}`,score,eligible:r.querySelector('.eligible').checked,isTarget:false,active:!!name||score>0}});
+ const participants=[target,...competitors.filter(p=>p.active)], cancelled=bid==='cancel', scored=participants.filter(p=>p.score>0).sort((x,y)=>y.score-x.score), eligible=cancelled?participants:participants.filter(p=>p.eligible&&p.score>0), extra=Math.max(0,Number($('#selectedScore').value)||0);let awards=[],err='';
+ const targetRank=target.score?1+scored.filter(p=>p.score>target.score).length:0, tied=target.score?scored.filter(p=>p.score===target.score).length:0;
+ $('#targetRank').textContent=cancelled?'적격자 선정 전 취소':targetRank?`${tied>1?'공동 ':''}${targetRank}위 / ${scored.length}개사`:'점수 입력 필요';
+ const eligibleTotal=eligible.reduce((s,p)=>s+p.score,0), denominator=eligibleTotal+extra, eligibleSorted=[...eligible].sort((x,y)=>y.score-x.score), targetEligibleRank=target.eligible&&target.score?1+eligible.filter(p=>p.score>target.score).length:0, eligibleTies=targetEligibleRank?eligible.filter(p=>p.score===target.score).length:0;
+ $('#targetAwardRank').textContent=cancelled?'균분 대상':targetEligibleRank?`${eligibleTies>1?'공동 ':''}${targetEligibleRank}위 / ${eligible.length}명`:'보상대상 아님';$('#eligibleScoreLabel').textContent=cancelled?'균분 참여사 수':'보상대상 점수 합계';$('#eligibleScoreSum').textContent=cancelled?`${eligible.length}개사`:`${fmt(eligibleTotal,2)}점${extra?` + ${fmt(extra,2)}점`:''}`;
+ if(cost<=0||budget<=0)err='보상 한도 산정 공사비와 공사예산에 0보다 큰 값을 입력해 주세요.';
+ if(!err&&!cancelled&&target.score<=0)err='당사 점수를 입력해 주세요.';
+ if(!err&&!cancelled&&[target,...competitors].some(p=>p.eligible&&p.active&&p.score<=0))err='보상대상으로 체크한 회사의 점수를 입력해 주세요.';
+ if(!err&&!eligible.length)err='보상대상 회사를 한 명 이상 체크해 주세요.';
+ if(!err&&bid==='alternative'){
+   if(eligible.length>5)err='대안입찰 순위 배분은 보상대상자 1~5명 기준입니다. 대상자를 확인해 주세요.';
+   else if(eligibleSorted.some((p,i)=>i>0&&p.score===eligibleSorted[i-1].score))err='대안입찰 보상대상자 동점입니다. 공고의 동점자 처리 순위를 확인해 입력해 주세요.';
+   else {const parts=eligible.length===1?[5]:[7,5,4,2,2];awards=eligibleSorted.map((p,i)=>({...p,amount:pool*parts[i]/20,rule:`보상순위 ${i+1}위 · ${parts[i]}/20`}));}
+ }else if(!err&&bid==='cancel'){
+   const each=pool/eligible.length, cap=pool/4;awards=eligible.map(p=>({...p,amount:Math.min(each,cap),rule:`균분 · 참여 ${eligible.length}개사 · 1인 1/4 한도`}));
+ }else if(!err){
+   if(denominator<=0)err='보상대상 점수 합계가 0입니다.';
+   else {awards=eligibleSorted.map(p=>({...p,amount:pool*p.score/denominator,rule:`${fmt(p.score,2)} / ${fmt(denominator,2)} × ${poolPct*100}%`}));
+     if($('#scoreCap').checked&&bid==='turnkey'&&awards.length){const basicFee=cost*b/100;if(awards[0].amount>basicFee){awards=awards.map(a=>({...a,amount:basicFee*a.score/eligibleSorted[0].score,rule:'최고점자 기본설계비 한도 후 점수비 배분'}));}}
+     if($('#scoreCap').checked&&bid==='tech'){const cap=cost*b/100/2;awards=awards.map(a=>({...a,amount:Math.min(a.amount,cap),rule:a.amount>cap?'기본설계 요율 1/2 한도 적용':a.rule}));}
+   }
+ }
+ $('#error').textContent=err;$('#error').classList.toggle('hidden',!err);
+ $('#awardRows').innerHTML=awards.length?awards.map((a,i)=>`<tr class="${a.isTarget?'target-row':''}"><td>${a.isTarget?'당사':cancelled?`참여자 · ${escapeHTML(a.name)}`:`${i+1}. ${escapeHTML(a.name)}`}<div class="muted">${a.rule}</div></td><td>${cancelled?'—':fmt(a.score,2)}</td><td>${fmt(a.amount,4)}</td></tr>`).join(''):`<tr><td colspan="3" class="muted">${err?'입력값을 확인해 주세요.':'점수를 입력하면 배분 결과가 표시됩니다.'}</td></tr>`;
+ const total=awards.reduce((s,a)=>s+a.amount,0), used=pool?total/pool*100:0, targetAward=awards.find(a=>a.isTarget), targetAmount=targetAward?targetAward.amount:0;$('#targetComp').innerHTML=`${fmt(targetAmount,4)} <span>억원</span>`;
+ if(targetAward){let part='';if(bid==='alternative')part=`보상예산 × ${targetAward.rule.split(' · ').pop()}`;else if(bid==='cancel')part=`MIN(보상예산 ÷ ${eligible.length}개사, 보상예산 ÷ 4)`;else if(bid==='turnkey'&&targetAward.rule.includes('한도'))part=`기본설계비 한도 × 당사점수 / 최고점수`;else if(bid==='tech'&&targetAward.rule.includes('한도'))part=`MIN(보상예산 × 당사점수 / 점수합계, 기본설계비 한도 × 1/2)`;else part=`보상예산 × 당사점수 / 점수합계${extra?' (+선정자 점수)':''}`;$('#targetFormula').textContent=part}else{$('#targetFormula').textContent=target.eligible?'산출 대기':'보상대상 미포함'}
+ $('#awardFoot').textContent=awards.length?`${cancelled?'입찰참여자':'보상대상'} 지급액 합계 ${fmt(total,4)}억원 · 예산 대비 ${fmt(used,1)}%${targetAward?` · 당사 보상순위 ${cancelled?'균분':`${targetEligibleRank}위`}`:' · 당사 보상액 0원'}`:'보상대상자를 체크하고 점수를 입력하면 산식과 배분표가 표시됩니다.';
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#addRow').onclick=()=>addRow();$('#designInputs').querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calculateDesign));$('#designInputs').querySelectorAll('select').forEach(x=>x.addEventListener('change',calculateDesign));$('#compInputs').querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calculateComp));$('#compInputs').querySelectorAll('select').forEach(x=>x.addEventListener('change',calculateComp));$('#bidType').addEventListener('change',()=>{syncBidInputs();calculateComp()});
+document.querySelectorAll('.tab[data-view]').forEach(t=>t.addEventListener('click',()=>{const design=t.dataset.view==='design';document.querySelectorAll('.tab[data-view]').forEach(x=>x.classList.toggle('active',x===t));$('#designInputs').classList.toggle('hidden',!design);$('#compInputs').classList.toggle('hidden',design);$('#designResults').classList.toggle('hidden',!design);$('#compResults').classList.toggle('hidden',design)}));
+addRow('', '', true);calculateDesign();calculateComp();
+</script>
+</body>
+</html>
